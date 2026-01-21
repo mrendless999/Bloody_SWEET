@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ZSZTF Challenge</title>
+<style>
+body{background:#0d0d0d;color:#00eaff;font-family:Consolas,monospace;padding:50px;text-align:center;}
+.box{width:70%;margin:auto;border:1px solid #00eaff;padding:20px;background:#111;border-radius:6px;}
+.hint{margin-top:20px;opacity:.75;font-size:14px;}
+</style>
+</head>
+<body>
+
+<h1>THE BLOODY SWEET</h1>
+
+<div class="box">
+<p>This system checks your status before revealing the secret.</p>
+<p>Your status: <span id="r"></span></p>
+<div class="hint">
+<b>Riddle:</b><br>
+<i>"Wrapped in sweetness, a title concealed,<br>
+Transform my flavor and truth is revealed."</i><br><br>
+</div>
+</div>
+
+<script>
+(function(){
+    const n=["Z","S","C","T","F","_","s","e","s","s","i","o","n"].join("");
+    const j=["r","o","l","e"].join("");
+    const u=["u","s","e","r"].join("");
+    const a=["a","d","m","i","n"].join("");
+    const f=atob("WlNGTEFHe0Nvb2tpZV9NYW5pcHVsYXRpb25fTWFzdGVyeX0=");
+    const c=k=>document.cookie.split("; ").map(v=>v.split("=")).reduce((o,p)=>(o[p[0]]=p[1],o),{})[k];
+    let v=c(n);
+    if(!v){
+        document.cookie=n+"="+btoa('{"'+j+'":"'+u+'"}')+";path=/";
+        v=c(n);
+    }
+    try{v=JSON.parse(atob(v));}catch(e){v={[j]:u};}
+    document.getElementById("r").innerText=v[j];
+    if(v[j]===a){setTimeout(()=>alert(f),600);}
+})();
+</script>
+
+</body>
+</html>
